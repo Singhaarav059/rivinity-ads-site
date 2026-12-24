@@ -1,0 +1,503 @@
+/* "No rip and replace", on the home page right after "The problem". Sizes and spacing
+   follow the reference section; colours and fonts are the site's. Flat by
+   default; on large screens (PIN_MQ in OnTop.tsx) the stage is sticky and the
+   five columns unfold on scroll. */
+.rl-ontop {
+  --signal: var(--green-text);
+  --surface: #fff;
+  --hair: rgba(14, 15, 13, 0.1);
+  position: relative;
+  padding: var(--space-xl) 0;
+}
+.rl-ontop__stage {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  text-align: left;
+}
+/* per-column icon tint */
+.rl-ontop__tone--green { --gc: #1d6b2c; }
+.rl-ontop__tone--lilac { --gc: #6a4fc9; }
+.rl-ontop__tone--olive { --gc: #737a12; }
+.rl-ontop__tone--coral { --gc: #c4532f; }
+.rl-ontop__tone--ink { --gc: #0d4a3d; }
+
+/* --- heading row --- */
+.rl-ontop__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px clamp(32px, 5vw, 96px);
+  align-items: end;
+}
+.rl-ontop__title span {
+  display: block;
+  color: color-mix(in srgb, var(--green) 62%, var(--mute));
+}
+.rl-ontop__body {
+  max-width: 32em;
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* --- belt: a dark badge and a slow, endless row --- */
+.rl-ontop__belt {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  margin-block: clamp(20px, 3.4svh, 36px);
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgba(16, 20, 27, 0.05), 0 1px 2px rgba(16, 20, 27, 0.05), 0 18px 30px -24px rgba(16, 20, 27, 0.4);
+}
+.rl-ontop__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rl-ontop__badge b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--lime);
+}
+.rl-ontop__lane {
+  display: flex;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 100%;
+  margin-left: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+/* each row carries its own trailing gap (padding-right), so sliding by its own
+   width lines the second row up exactly where the first began */
+.rl-ontop__row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 40px;
+  margin: 0;
+  padding: 0 40px 0 0;
+  list-style: none;
+  animation: rl-ontop-slide 80s linear infinite;
+  animation-play-state: paused;
+}
+.rl-ontop.is-run .rl-ontop__row {
+  animation-play-state: running;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rl-ontop.is-run .rl-ontop__lane:hover .rl-ontop__row {
+    animation-play-state: paused;
+  }
+}
+.rl-ontop__row li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.rl-ontop__row svg {
+  color: var(--gc);
+}
+@keyframes rl-ontop-slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- rail --- */
+.rl-ontop__rail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  /* a real border, not a box-shadow ring: the scroll wipe clips everything
+     outside the box (the clip-path is set by the script, large screens only) */
+  border: 1px solid rgba(16, 20, 27, 0.07);
+  box-shadow: 0 1px 2px rgba(16, 20, 27, 0.06), 0 8px 24px -12px rgba(16, 20, 27, 0.18);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.rl-ontop__mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--signal);
+}
+.rl-ontop__rail b {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.rl-ontop__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--mute);
+}
+.rl-ontop__note svg {
+  color: var(--signal);
+}
+
+/* --- drops: a line from the rail into each column, over its icon --- */
+.rl-ontop__drops {
+  --d: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 18px;
+}
+.rl-ontop__drops i {
+  position: relative;
+  justify-self: start;
+  width: 1.5px;
+  /* panel padding + header padding + half the header icon, less half the line */
+  margin-left: calc(var(--panel-px) + 6px + var(--gi) / 2 - 0.75px);
+  background: var(--signal);
+  transform: scaleY(var(--d));
+  transform-origin: center top;
+}
+.rl-ontop__drops i::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: -2.25px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: scale(max(0, calc(var(--d) * 1.4 - 0.4)));
+}
+
+/* --- the five columns --- */
+.rl-ontop__board {
+  --panel-px: clamp(10px, 0.9vw, 14px);
+  --gi: 32px;
+}
+.rl-ontop__track {
+  display: flex;
+  border-radius: 18px;
+  align-items: stretch;
+  perspective: 2200px;
+}
+.rl-ontop__panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(14px, 1.3vw, 20px) var(--panel-px);
+  background: var(--surface);
+  box-shadow: inset 1px 0 0 var(--hair), 0 26px 34px -28px rgba(16, 20, 27, 0.42);
+  backface-visibility: hidden;
+}
+.rl-ontop__panel:first-child {
+  border-radius: 18px 0 0 18px;
+  box-shadow: 0 26px 34px -28px rgba(16, 20, 27, 0.42);
+}
+.rl-ontop__panel:last-child {
+  border-radius: 0 18px 18px 0;
+}
+.rl-ontop__ptitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  margin: 0;
+  padding-inline: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.rl-ontop__gi {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--gi);
+  height: var(--gi);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--gc) 13%, var(--surface));
+  color: var(--gc);
+}
+.rl-ontop__count {
+  margin: 6px 0 8px;
+  padding-inline: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--mute);
+}
+.rl-ontop__list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rl-ontop__list li {
+  --ls: 26px;
+  display: grid;
+  grid-template-columns: var(--ls) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: var(--ry, 6px) 6px;
+  border-radius: 9px;
+  font-size: var(--rf, 15px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.rl-ontop__list li > span:not([class]) {
+  overflow-wrap: anywhere;
+}
+.rl-ontop__logo {
+  display: grid;
+  place-items: center;
+  width: var(--ls);
+  height: var(--ls);
+  border-radius: calc(var(--ls) * 0.3);
+  background: color-mix(in srgb, var(--gc) 11%, var(--surface));
+  color: var(--gc);
+}
+.rl-ontop__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.rl-ontop__more {
+  display: inline-block;
+  margin: 6px 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--mute);
+}
+/* fold shading: odd panels darken toward their right edge, even ones toward
+   their left; strength follows the fold (opacity set from the script) */
+.rl-ontop__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(16, 20, 27, 0), rgba(16, 20, 27, 0.13));
+  opacity: 0;
+  pointer-events: none;
+}
+.rl-ontop__panel:nth-child(even) .rl-ontop__shade {
+  background: linear-gradient(90deg, rgba(16, 20, 27, 0.17), rgba(16, 20, 27, 0.05));
+}
+/* rows still to light up: icon greyed and small, status dot not there yet */
+.rl-ontop.is-play .rl-ontop__logo {
+  /* opacity and scale only: a grayscale filter would repaint every icon */
+  transition: opacity 0.42s var(--out), scale 0.42s var(--out);
+}
+.rl-ontop.is-play .rl-ontop__list .rl-ontop__dot {
+  transition: transform 0.42s var(--out);
+}
+.rl-ontop.is-play .rl-ontop__list li:not(.is-on) .rl-ontop__logo {
+  opacity: 0.35;
+  scale: 0.8;
+}
+.rl-ontop.is-play .rl-ontop__list li:not(.is-on) .rl-ontop__dot {
+  transform: scale(0);
+}
+
+/* --- foot --- */
+.rl-ontop__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+.rl-ontop__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+.rl-ontop__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* --- large screens: two screens tall, the stage pinned for one of them --- */
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .rl-ontop {
+    height: 200svh;
+    padding: 0;
+  }
+  .rl-ontop__stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: calc(88px + clamp(4px, 1.4svh, 20px)) clamp(16px, 3svh, 40px);
+  }
+}
+/* shorter screens: the reference's compact rows */
+@media (min-width: 900px) and (max-height: 820px) {
+  .rl-ontop__belt {
+    height: 48px;
+    margin-block: 10px;
+    padding: 5px;
+  }
+  .rl-ontop__badge {
+    border-radius: 11px;
+  }
+  .rl-ontop__rail {
+    min-height: 40px;
+    padding-block: 4px;
+  }
+  .rl-ontop__drops {
+    height: 6px;
+  }
+  .rl-ontop__count {
+    display: none;
+  }
+  .rl-ontop__ptitle {
+    min-height: 28px;
+    margin-bottom: 6px;
+  }
+  .rl-ontop__board {
+    --gi: 28px;
+  }
+  .rl-ontop__gi {
+    border-radius: 8px;
+  }
+  .rl-ontop__panel {
+    padding-block: 12px;
+  }
+  .rl-ontop__list li {
+    --ls: 20px;
+    --ry: 2px;
+    --rf: 13.5px;
+  }
+  .rl-ontop__foot {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 1199.98px) {
+  .rl-ontop__list li {
+    --rf: 14px;
+  }
+}
+
+/* --- tablets and phones: flat; the columns become cards --- */
+@media (max-width: 899.98px) {
+  .rl-ontop__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rl-ontop__drops,
+  .rl-ontop__note {
+    display: none;
+  }
+  .rl-ontop__rail {
+    margin-bottom: 10px;
+  }
+  .rl-ontop__track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .rl-ontop__panel,
+  .rl-ontop__panel:first-child,
+  .rl-ontop__panel:last-child {
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--hair), 0 26px 34px -28px rgba(16, 20, 27, 0.42);
+  }
+}
+/* phones: one swipeable row of cards instead of a tall stack */
+@media (max-width: 640px) {
+  .rl-ontop__belt {
+    height: 48px;
+    margin-block: 12px;
+    padding: 5px;
+  }
+  .rl-ontop__row {
+    gap: 28px;
+    padding-right: 28px;
+  }
+  .rl-ontop__row li {
+    gap: 10px;
+    font-size: 15px;
+  }
+  .rl-ontop__rail {
+    min-height: 36px;
+    padding-block: 4px;
+    font-size: 14px;
+  }
+  .rl-ontop__track {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 2px var(--pad) 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+    scrollbar-width: none;
+  }
+  .rl-ontop__track::-webkit-scrollbar {
+    display: none;
+  }
+  .rl-ontop__panel {
+    flex: 0 0 min(80vw, 300px);
+    scroll-snap-align: start;
+  }
+  .rl-ontop__list li {
+    --ry: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-ontop__row {
+    animation: none;
+  }
+  .rl-ontop__row[aria-hidden] {
+    display: none;
+  }
+  .rl-ontop__lane {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}

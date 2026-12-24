@@ -1,0 +1,2 @@
+// RivinityADS: small things used on any page. Copy buttons; the tag goes to the clipboard, and the button says so
+document.querySelectorAll(".cp8").forEach((b) => { const was = b.textContent; b.addEventListener("click", async () => { const t = b.dataset.c || b.previousElementSibling.textContent; try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; } setTimeout(() => (b.textContent = was), 1800); }); });

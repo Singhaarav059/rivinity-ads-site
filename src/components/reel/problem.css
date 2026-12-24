@@ -1,0 +1,154 @@
+/* Section right under the hero: text on the left, inputs flowing into one live
+   campaign on the right. The scroll story (Problem.tsx) scrubs it in with GSAP;
+   without JS or with reduced motion everything simply shows in its final state. */
+.rl-problem {
+  --tone-green: #7bc47f;
+  --tone-lilac: #b9a3f0;
+  --tone-olive: #a7ad4c;
+  --tone-coral: #f29a7c;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+  text-align: left;
+}
+.rl-problem__title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.rl-problem__lead {
+  margin: 0 0 26px;
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+/* inline-block so each word can rise during the scroll fill-in */
+.rl-problem__w {
+  display: inline-block;
+}
+.rl-problem__hl {
+  background: linear-gradient(transparent 62%, var(--lime) 62%) no-repeat 0 0 / 100% 100%;
+}
+.rl-problem__body {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* --- the flow drawing --- */
+.rl-problem__flow {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rl-problem__in--green { --tone: var(--tone-green); }
+.rl-problem__in--lilac { --tone: var(--tone-lilac); }
+.rl-problem__in--olive { --tone: var(--tone-olive); }
+.rl-problem__in--coral { --tone: var(--tone-coral); }
+.rl-problem__line,
+.rl-problem__pulse,
+.rl-problem__link {
+  fill: none;
+  stroke-linecap: round;
+}
+/* dash 1, gap 2 (pathLength=1): offset 0 shows the whole line; the scroll story
+   starts from offset 1.01, which hides it with no round-cap dot left at its start */
+.rl-problem__line,
+.rl-problem__link {
+  stroke-width: 2;
+  stroke-dasharray: 1 2;
+}
+.rl-problem__line {
+  stroke: var(--tone);
+}
+.rl-problem__link {
+  stroke: var(--ink);
+}
+/* a short bright dash slides out of each chip into the hub; it only runs once the
+   scroll story has connected everything and the section is on screen */
+.rl-problem__pulse {
+  stroke: var(--tone);
+  stroke-width: 3.5;
+  stroke-dasharray: 0.07 1.07;
+  stroke-dashoffset: 0.07;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.rl-problem.is-run .rl-problem__pulse {
+  opacity: 1;
+  animation: rl-problem-pulse 2.8s linear infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+@keyframes rl-problem-pulse {
+  to {
+    stroke-dashoffset: -1.07;
+  }
+}
+.rl-problem__chip {
+  fill: #fff;
+  stroke: rgba(14, 15, 13, 0.12);
+}
+.rl-problem__dot {
+  fill: var(--tone);
+}
+.rl-problem__chiptext {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+.rl-problem__hub,
+.rl-problem__result {
+  fill: var(--ink);
+}
+.rl-problem__logo {
+  color: var(--lime);
+}
+.rl-problem__tick {
+  fill: var(--lime);
+}
+.rl-problem__check {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rl-problem__rtitle {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  fill: #fff;
+}
+.rl-problem__rsub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--on-dark-2);
+}
+
+@media (max-width: 860px) {
+  .rl-problem {
+    grid-template-columns: 1fr;
+  }
+  .rl-problem__flow {
+    max-width: 520px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-problem.is-run .rl-problem__pulse {
+    animation: none;
+    opacity: 0;
+  }
+}

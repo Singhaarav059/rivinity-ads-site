@@ -1,0 +1,10 @@
+// node site/creatives/next.mjs [slug ...]   the working object of each tool page, photographed without its words -> public/art/nx_<slug>.webp (cards) and nx_<slug>_w.webp (phones)
+import { createRequire } from 'module'; import { execFileSync } from 'child_process'; import { mkdtempSync } from 'fs'; import { tmpdir } from 'os'; import path from 'path'; import { fileURLToPath } from 'url'
+const { chromium } = createRequire(process.env.HOME + '/.claude/skills/motion-render/package.json')('playwright-core'), H = path.dirname(fileURLToPath(import.meta.url)), D = mkdtempSync(tmpdir() + '/nx'), ALL = ['campaign-posting', 'targeting', 'preflight', 'campaign-reports', 'websites', 'placements', 'statistics', 'earnings', 'campaign-review', 'live-delivery', 'wallet', 'conversions'], L = process.argv.slice(2).length ? process.argv.slice(2) : ALL
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }); let q = 0
+await Promise.all([0, 1, 2].map(async () => { while (q < L.length) { const s = L[q++], p = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.5 }); await p.goto('http://127.0.0.1:4330/' + s, { waitUntil: 'load' }); await p.waitForTimeout(3600); await p.addStyleTag({ content: '.bar, .sg .say, .sg .sheet, .skip, .cap { visibility: hidden !important } .sg .sheet *, .sg .say * { visibility: hidden !important }' }); await p.waitForTimeout(200); await p.screenshot({ path: `${D}/${s}.png` }); await p.close() } }))
+await b.close(); execFileSync('python3', ['-c', `import sys
+from PIL import Image
+for s in sys.argv[3:]:
+    m=Image.open(f'{sys.argv[1]}/{s}.png').convert('RGB'); W,H=m.size; x0={'wallet':.49,'campaign-review':.44,'targeting':.46}.get(s,.485)
+    m.crop((round(W*x0),0,round(W*(x0+.506)),H)).resize((1080,1200),Image.LANCZOS).save(f'{sys.argv[2]}/nx_{s}.webp',quality=86,method=4); m.crop((round(W*.22),round(H*.10),W,round(H*.897))).resize((1100,632),Image.LANCZOS).save(f'{sys.argv[2]}/nx_{s}_w.webp',quality=86,method=4)`, D, path.join(H, '../../public/art'), ...L]); console.log(L.length, 'cards')

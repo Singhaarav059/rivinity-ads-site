@@ -1,0 +1,430 @@
+/* /hero-test: copy of the palms.works "All our works" band hero, measured at 1440x900. */
+.ht {
+  --ht-ink: #161616;
+  --ht-edge: 2.5rem;
+  --ht-accent: #2d29dd;
+  --ht-callout: #ff8356;
+  --ht-mono: var(--ht-mono-font, ui-monospace), ui-monospace, Menlo, Consolas, monospace;
+  --ht-sans: var(--ht-sans-font, var(--font-outfit)), var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ht-ink);
+  font-family: var(--ht-sans);
+}
+
+/* Top status row */
+.ht-meta {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem var(--ht-edge) 0;
+  font: 600 12px/12px var(--ht-mono);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.ht-meta p,
+.ht-meta a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.ht-meta a {
+  pointer-events: auto;
+  align-items: center;
+  justify-self: center;
+}
+.ht-meta a:focus-visible {
+  outline: 2px solid var(--ht-ink);
+  outline-offset: 4px;
+}
+.ht-meta__right {
+  align-items: flex-end;
+}
+.ht-meta__dim {
+  opacity: 0.6;
+}
+/* Live dot before the time: pulses like the reference's top bar. */
+.ht-meta__dot {
+  display: inline-block;
+  width: 0.35em;
+  height: 0.35em;
+  margin-right: 0.5em;
+  vertical-align: 0.15em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ht-dot 1.6s ease-in-out infinite;
+}
+@keyframes ht-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Stage: the whole hero is the drag surface */
+.ht-stage {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+.ht-stage[data-dragging] {
+  cursor: grabbing;
+}
+.ht-stage[data-over-card] {
+  cursor: pointer;
+}
+.ht-stage:focus-visible {
+  outline: 2px solid var(--ht-ink);
+  outline-offset: -3px;
+}
+
+.ht-underlay {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  padding: clamp(5.5rem, 13vh, 7rem) 2.25rem 1.5rem;
+  pointer-events: none;
+}
+.ht-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+.ht-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+h1.ht-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em;
+}
+.ht-title--right {
+  position: relative;
+  flex-shrink: 0;
+  text-align: right;
+}
+.ht-callout {
+  position: absolute;
+  left: -0.1em;
+  top: 0.36em;
+  display: inline-flex;
+  /* 23.76px at a 112px headline, like the reference; never below 11px. */
+  font-size: max(0.7rem, 0.2125em);
+  padding: 0.37em 0.67em;
+  border-radius: 0.25rem;
+  background: var(--ht-callout);
+  color: #0f0f0f;
+  transform: rotate(-14deg);
+  white-space: nowrap;
+}
+.ht-callout span {
+  font-family: var(--ht-script-font, cursive), cursive;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+}
+
+.ht-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ht-canvas--front {
+  z-index: 3;
+}
+.ht-centre {
+  z-index: 2;
+}
+.ht-ground {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 28dvh;
+  background: linear-gradient(rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.78) 58%, #fff 100%);
+  pointer-events: none;
+}
+
+/* Captions under the band */
+.ht-captions {
+  position: absolute;
+  left: var(--ht-edge);
+  right: var(--ht-edge);
+  bottom: 2rem;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  pointer-events: none;
+}
+.ht-caption {
+  min-width: 0;
+  margin: 0;
+}
+.ht-caption--title {
+  flex: 0 1 auto;
+  /* Reference: 42%. Capped so long service names wrap before the dock. */
+  max-width: min(42%, calc(50% - 260px - 1.5rem));
+  font-size: clamp(1.15rem, 4.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.ht-caption--desc {
+  flex: 0 1 26%;
+  max-width: 26%;
+  text-align: right;
+  font-size: clamp(0.7rem, 1.6vw, 0.92rem);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.ht-caption__mask {
+  display: grid;
+}
+.ht-caption--desc .ht-caption__mask {
+  max-height: 4.05em;
+  overflow: hidden;
+}
+.ht-caption__line {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.ht-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Plain strip until the canvas has drawn */
+.ht-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 35%;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.ht-fallback li {
+  flex: 0 0 30vw;
+  scroll-snap-align: center;
+}
+.ht-fallback img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.28;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.ht-stage[data-ready] .ht-fallback {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Bottom dock */
+.ht-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  width: min(520px, calc(100vw - 1.5rem));
+  height: 56px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--ht-ink);
+  color: #fff;
+  transform: translateX(-50%);
+}
+.ht-dock a {
+  color: inherit;
+  text-decoration: none;
+}
+.ht-dock a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.ht-dock__logo {
+  display: flex;
+  flex: 0 0 128px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 48px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ht-dock__logo b {
+  font-weight: 600;
+}
+.ht-dock__divider {
+  flex: 0 0 1px;
+  height: 35px;
+  background: rgb(255 255 255 / 0.18);
+}
+.ht-dock__brand {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 0 0 11px;
+  -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, #000 80%, transparent);
+}
+.ht-dock__brand strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.ht-dock__marquee {
+  overflow: hidden;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.5);
+}
+.ht-dock__marquee > span {
+  display: inline-block;
+  /* About 40px/s, estimated from the reference video. */
+  animation: ht-marquee 14s linear infinite;
+}
+@keyframes ht-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ht-dock__dots {
+  display: grid;
+  flex: 0 0 48px;
+  grid-template-columns: 5px 5px;
+  gap: 5px;
+  place-content: center;
+  height: 48px;
+}
+.ht-dock__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* Cursor bubble */
+.ht-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: grid;
+  overflow: hidden;
+  padding: 0.55em 0.85em;
+  border-radius: 0.5rem;
+  background: var(--ht-accent);
+  color: #fff;
+  font: 400 0.875rem/1 var(--ht-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.ht-bubble span {
+  grid-area: 1 / 1;
+}
+
+/* Up to ~1200px the 520px dock would meet the captions: lift them above it. */
+@media (width < 1200px) {
+  .ht-captions {
+    bottom: calc(56px + 1.5rem + 1rem);
+  }
+  .ht-caption--title {
+    max-width: 48%;
+  }
+}
+
+@media (width < 768px) {
+  .ht {
+    --ht-edge: 1rem;
+  }
+  .ht-meta {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 1rem;
+  }
+  .ht-meta .ht-meta__center {
+    display: none;
+  }
+  .ht-underlay {
+    padding-inline: 1rem;
+  }
+  .ht-ground {
+    height: 32dvh;
+  }
+  .ht-captions {
+    bottom: calc(56px + 1.5rem + 1rem);
+  }
+  .ht-caption--title {
+    max-width: 48%;
+  }
+  .ht-caption--desc {
+    flex-basis: 34%;
+    max-width: 34%;
+  }
+  .ht-fallback li {
+    flex-basis: 62vw;
+  }
+  .ht-fallback {
+    padding: 0 19%;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ht-bubble {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-dock__marquee > span,
+  .ht-meta__dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,104 @@
+/* Home page versions of the Advertisers sections (wrapped in .adv.adv--home in
+   ReelHome.tsx). Layout and spacing are tuned here, and the format orbit is restyled
+   (colour wash, glass card, duotone tiles); the Advertisers page keeps adv-a.css and
+   adv-b.css exactly as they are. */
+
+/* ---------- "One website, seven steps to earn" (the pinned dial) ---------- */
+/* wide enough for the two-line heading, once there is room for the dial beside it */
+@media (min-width: 1100px) {
+  .adv--home .adv-dial.is-live .adv-dial__grid {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+}
+.adv--home .adv-dial.is-live .adv-dial__band {
+  /* clear the floating nav evenly at the top and leave the same air below */
+  padding-block: 96px 40px;
+}
+.adv--home .adv-dial__copy .rl-h2 {
+  margin-top: 14px;
+}
+.adv--home .adv-dial__ref {
+  margin-top: 16px;
+}
+/* the step title is the second voice: clearly smaller than the section heading */
+.adv--home .adv-dial__title {
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.adv--home .adv-dial.is-live .adv-dial__reads {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.adv--home .adv-dial.is-live .adv-dial__dial {
+  --d: min(460px, 100vh - 300px, 38vw);
+  justify-self: center;
+}
+
+/* ---------- "The numbers both sides can see" (the pinned arc) ---------- */
+.adv--home .adv-arc.is-live .adv-arc__top {
+  align-items: start;
+}
+/* the detail card's top lines up with the section's top line */
+.adv--home .adv-arc.is-live .adv-arc__card {
+  margin-top: 0;
+}
+/* lift the rim so the whole example under the pointer stays on screen: its top sits
+   up to 380px above the bottom (base 286px), but never into the heading block, which
+   needs about 400px on top: on short screens the lift shrinks back toward the base */
+.adv--home .adv-arc.is-live .adv-arc__wheel {
+  top: calc(max(100vh, 680px) - clamp(286px, 100vh - 400px, 380px) + var(--R));
+}
+
+/* ---------- "Every format, one exchange" (the format orbit), styled after the
+   systems orbit on decignal-adniyxdy.onslate.in (#systems): a soft colour wash behind, a frosted glass card in
+   the middle, and duotone tiles (the format drawing greyscaled and screened over a
+   strong tile colour, the way the reference tints its photos) ---------- */
+.adv--home .adv-orbit {
+  background:
+    radial-gradient(55% 45% at 50% 42%, rgba(214, 222, 255, 0.75), transparent 72%),
+    radial-gradient(40% 35% at 12% 85%, rgba(220, 242, 60, 0.18), transparent 70%),
+    linear-gradient(180deg, #eef0f5 0%, #f2f1f6 70%, var(--snow) 100%);
+}
+.adv--home .adv-orbit__card {
+  max-width: 740px;
+  margin-inline: auto;
+  border-radius: 40px;
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.18) 60%),
+    rgba(240, 243, 248, 0.38);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 40px 80px -40px rgba(15, 18, 23, 0.35);
+}
+/* duotone tiles: a strong colour per tone, the drawing laid over it in screen mode */
+/* set as --tone too, so the canvas threads and the live chips match their tiles */
+.adv--home .adv-orbit [data-tone='green'] { --tile: #1f8a5b; --tone: #1f8a5b; }
+.adv--home .adv-orbit [data-tone='lilac'] { --tile: #5b4fd6; --tone: #5b4fd6; }
+.adv--home .adv-orbit [data-tone='coral'] { --tile: #e0623f; --tone: #e0623f; }
+.adv--home .adv-orbit [data-tone='olive'] { --tile: #7f9112; --tone: #7f9112; }
+.adv--home .adv-orbit__frame {
+  isolation: isolate;
+  /* a soft light falloff gives the flat colour some of a tinted photo's depth */
+  background:
+    radial-gradient(80% 70% at 28% 18%, rgba(255, 255, 255, 0.26), transparent 62%),
+    radial-gradient(70% 60% at 85% 100%, rgba(0, 0, 0, 0.18), transparent 70%),
+    var(--tile, var(--tone));
+  box-shadow: 0 1px 2px rgba(15, 18, 23, 0.06), 0 24px 40px -24px rgba(15, 18, 23, 0.35);
+}
+.adv--home .adv-orbit__frame .adv-fd :is(.adv-fd__img, .adv-fd__icon, .adv-fd__dot) {
+  filter: grayscale(1) contrast(0.95) brightness(1.12);
+  mix-blend-mode: screen;
+}
+.adv--home .adv-orbit__tile.is-reading .adv-orbit__frame {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--tile, var(--tone)), 0 24px 40px -22px rgba(15, 18, 23, 0.45);
+}
+.adv--home .adv-orbit__tile.is-reading .adv-pill {
+  color: var(--tile, var(--tone));
+}

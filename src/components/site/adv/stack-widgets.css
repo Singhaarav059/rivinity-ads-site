@@ -1,0 +1,328 @@
+/* Crafted console objects on the left of the home "four ways in" cards (StackWidget.tsx):
+   a boarding pass, a payout receipt, a phone with a pencil checklist, a printed report.
+   Ink and lime with the card's own colour (--tone from its data-tone) and the site's
+   marker strokes. Motion is transform, opacity and stroke draws, played each time the
+   card reaches the front and reset when you scroll back above it. Without JS or with reduced motion each object shows finished. */
+.sw {
+  --sw-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sw-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.sw__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* shared pieces */
+.sw-paper {
+  fill: var(--snow);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.sw-paper--flat {
+  stroke: none;
+}
+.sw-mono {
+  font-family: var(--font-fig);
+}
+.sw-k {
+  font-size: 11px;
+  letter-spacing: 2px;
+  fill: var(--mute);
+}
+.sw-rule {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 2 4;
+  opacity: 0.55;
+}
+.sw-cell {
+  font-size: 13.5px;
+  fill: var(--ink);
+}
+.sw-cell--b {
+  font-weight: 700;
+}
+.sw-marker {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 5;
+  stroke-linecap: round;
+  /* 1 2: the gap outruns the path, so no dot shows before it draws */
+  stroke-dasharray: 1 2;
+  opacity: 0.95;
+}
+.sw-slot {
+  fill: var(--ink);
+}
+.sw-slot__gap {
+  fill: #2a2b28;
+}
+.sw-stamp__in {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sw-stamp text {
+  text-anchor: middle;
+  font-family: var(--font-display);
+}
+
+/* pass */
+.sw-perf {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+.sw-notch {
+  fill: var(--tone-soft);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.sw-city {
+  font-family: var(--font-display);
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  fill: var(--tone);
+}
+.sw-line {
+  font-size: 13px;
+  fill: var(--ink);
+}
+.sw-amount {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.sw-bars rect {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.sw-stamp--set rect {
+  fill: none;
+  stroke: var(--adv-coral);
+  stroke-width: 2.5;
+}
+.sw-stamp--set text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  fill: var(--adv-coral);
+}
+
+/* receipt */
+.sw-stamp--upi circle {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3;
+}
+.sw-stamp--upi .sw-stamp__inner {
+  stroke-width: 1.2;
+}
+.sw-stamp--upi text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: var(--tone);
+}
+
+/* phone */
+.sw-phone {
+  fill: var(--ink);
+}
+.sw-ghost {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+.sw-ink {
+  fill: var(--ink);
+  opacity: 0.7;
+}
+.sw-ad {
+  fill: var(--tone);
+}
+.sw-adtag {
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--snow);
+}
+.sw-play {
+  fill: var(--lime);
+}
+.sw-fmt {
+  opacity: 0;
+  transition: opacity 0.45s var(--sw-out);
+}
+[data-fmt='0'] .sw-fmt--0,
+[data-fmt='1'] .sw-fmt--1,
+[data-fmt='2'] .sw-fmt--2 {
+  opacity: 1;
+}
+.sw-tab {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+  opacity: 0.35;
+  transition: opacity 0.4s var(--sw-out);
+}
+.sw-tab.is-on {
+  opacity: 1;
+}
+.sw-tabbar {
+  fill: var(--tone);
+  transition: transform 0.5s var(--sw-out);
+}
+[data-fmt='1'] .sw-tabbar {
+  transform: translateX(64px);
+}
+[data-fmt='2'] .sw-tabbar {
+  transform: translateX(128px);
+}
+.sw-box {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.sw-tick {
+  fill: none;
+  stroke: var(--adv-green);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* 1 2: the gap outruns the path, so no dot shows before it draws */
+  stroke-dasharray: 1 2;
+}
+.sw-check {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+/* printout */
+.sw-led {
+  fill: var(--lime);
+}
+.sw-stamp--tag rect {
+  fill: var(--lime);
+}
+.sw-stamp--tag text {
+  font-size: 15px;
+  font-weight: 900;
+  fill: var(--ink);
+}
+
+/* ---------- entrance: plays when the card reaches the front ----------
+   Base rules hold the hidden state and a short, undelayed transition, so a reset
+   (scrolling back above the card) is quick and everything leaves together. The
+   staggered delays live only on the .is-on rules, so they shape the entrance alone. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.rl-js .sw-pass {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.35s var(--sw-out), transform 0.5s var(--sw-out);
+  }
+  :root.rl-js .sw-city tspan {
+    fill-opacity: 0;
+    transition: fill-opacity 0.2s linear;
+  }
+  :root.rl-js .sw .sw-marker,
+  :root.rl-js .sw-tick {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.3s var(--sw-out);
+  }
+  :root.rl-js .sw-bars rect {
+    transform: scaleY(0);
+    transition: transform 0.3s var(--sw-out);
+  }
+  :root.rl-js .sw-stamp__in {
+    opacity: 0;
+    transform: scale(1.7);
+    transition: opacity 0.2s linear, transform 0.3s var(--sw-out);
+  }
+  :root.rl-js .sw-feed {
+    transform: translateY(-236px);
+    transition: transform 0.6s var(--sw-out);
+  }
+  :root.rl-js .sw-row {
+    opacity: 0;
+    transition: opacity 0.2s linear;
+  }
+  :root.rl-js .sw-check {
+    opacity: 0.4;
+    transition: opacity 0.2s linear;
+  }
+
+  /* entrance, staggered */
+  :root.rl-js .sw.is-on .sw-pass {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s var(--sw-out), transform 0.9s var(--sw-out);
+  }
+  :root.rl-js .sw.is-on .sw-city tspan {
+    fill-opacity: 1;
+    transition: fill-opacity 0.25s linear var(--d, 0s);
+  }
+  :root.rl-js .sw.is-on .sw-marker {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.9s var(--sw-out) 1s;
+  }
+  :root.rl-js .sw.is-on :is(.sw-marker--late, .sw-marker--loop) {
+    transition-delay: 1.9s;
+  }
+  :root.rl-js .sw.is-on .sw-tick {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.45s var(--sw-out) var(--d, 0s);
+  }
+  :root.rl-js .sw.is-on .sw-bars rect {
+    transform: none;
+    transition: transform 0.4s var(--sw-out) var(--d, 0s);
+  }
+  :root.rl-js .sw.is-on .sw-stamp__in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s linear var(--sd, 0s), transform 0.5s var(--sw-spring) var(--sd, 0s);
+  }
+  :root.rl-js .sw.is-on .sw-stamp--set {
+    --sd: 1.65s;
+  }
+  :root.rl-js .sw.is-on .sw-stamp--upi {
+    --sd: 1.7s;
+  }
+  :root.rl-js .sw.is-on .sw-stamp--tag {
+    --sd: 2.2s;
+  }
+  :root.rl-js .sw.is-on .sw-feed {
+    transform: none;
+    transition: transform 1.5s var(--sw-out) 0.1s;
+  }
+  :root.rl-js .sw.is-on .sw-row {
+    opacity: 1;
+    transition: opacity 0.35s linear var(--d, 0s);
+  }
+  :root.rl-js .sw.is-on .sw-check {
+    opacity: 1;
+    transition: opacity 0.3s linear var(--d, 0s);
+  }
+}
+
+/* phones: the drawings leave room at the sides, so show them 20% larger and let
+   that empty margin fall outside the panel (every object stays inside the crop) */
+@media (max-width: 600px) {
+  .adv-stack--home .adv-stack__vis {
+    overflow: hidden;
+  }
+  .sw {
+    width: 120%;
+    max-width: none;
+    margin-left: -10%;
+  }
+}
